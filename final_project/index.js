@@ -17,6 +17,10 @@ app.use("/customer/auth/*", function auth(req,res,next){
 const PORT =5000;
 
 app.use("/customer", customer_routes);
+app.get("/api/books", (req, res) => {
+  const books = require("./router/booksdb.js");
+  res.json(books);
+});
 app.use("/", genl_routes);
 
 app.listen(PORT,()=>console.log("Server is running"));
